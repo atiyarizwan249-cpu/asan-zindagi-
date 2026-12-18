@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asan Zindagi</title>
+<meta name="claude:search" content="Asan Zindagi is a Pakistani blood donation and hospital directory web app with donor and recipient registration, application tracking, urgent blood alerts and a demo hospital admin dashboard in English and Urdu.">
+<style>
+:root{color-scheme:dark;--bg:#292D32;--card:#383D43;--red:#E53945;--ink:#fff;--mute:#c9ced4;--line:#6c737b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{font-size:106%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+#splash{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9;text-align:center;transition:opacity .6s}
+#splash svg{width:min(80vw,22rem)}
+.ecg{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:d 2s ease forwards}
+@keyframes d{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.ecg{animation:none;stroke-dashoffset:0}}
+nav{display:flex;flex-wrap:wrap;gap:.4rem;padding:.6rem;background:#1f2327;position:sticky;top:0;z-index:5}
+nav b{color:var(--red);align-self:center;margin-inline-end:.4rem}
+button,select,input,textarea,.b{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:.6rem;padding:.5rem .7rem;min-height:2.8rem}
+button,.b{cursor:pointer}
+button.on{border-color:var(--red)}
+.red{background:var(--red);border-color:var(--red);font-weight:700}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{max-width:56rem;margin:auto;padding:1rem}
+.card{background:var(--card);border-radius:.9rem;padding:1rem;margin:.7rem 0;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.7rem}
+label{display:block;margin-top:.6rem}input,select,textarea{width:100%;margin-top:.2rem;background:#2f3338}
+.tag{display:inline-block;padding:.05rem .6rem;border-radius:1rem;border:1px solid var(--line);font-size:.85rem;margin:.1rem}
+.warn{border-color:#f0b429;color:#f0b429}.ok{border-color:#4cc38a;color:#4cc38a}
+.note{border-inline-start:4px solid #f0b429;padding:.4rem .8rem;color:var(--mute);margin:.6rem 0}
+h1,h2{margin:.4rem 0}small{color:var(--mute)}
+.big{width:100%;font-size:1.3rem;min-height:3.8rem}
+.r{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{padding:.4rem;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+body.s nav,body.s main{visibility:hidden}
+</style>
+</head>
+<body class="s">
+<div id="splash"><svg viewBox="0 0 300 80" aria-hidden="true"><path class="ecg" d="M5 40H80L95 10L115 70L135 25L148 40H295"/></svg><h1>Asan Zindagi</h1><p style="color:var(--red);font-weight:700">Har Dharkan, Aik Umeed.</p></div>
+<nav id="nav" aria-label="Main"></nav>
+<main id="app" tabindex="-1"></main>
+<script>
+const L={en:{home:"Home",hosp:"Hospitals",urgent:"Urgent Blood Alert",donor:"Register as Donor",recip:"Apply as Recipient",track:"Track My Application",admin:"Admin",lang:"اردو",size:"A+",demo:"DEMO DATA",unver:"Not verified yet",ver:"Verified",city:"City",all:"All",cat:"Category",hospital:"Hospital",name:"Full name",email:"Email",phone:"Phone (private)",cnic:"CNIC / ID number (private)",cnicimg:"CNIC image",blood:"Blood group",city2:"City",doc:"Doctor's recommendation (if any)",med:"Relevant medical information",consent:"I agree to the privacy policy and terms, and to share my data with the chosen hospital.",alerts:"I agree to receive urgent blood alerts.",submit:"Submit",docname:"Recommending doctor's name",hist:"Medical history",files:"Lab reports, prescription, medical documents (PDF, JPG, PNG)",pname:"Patient name",loc:"Hospital location",desc:"Emergency description",contact:"Contact details (private)",donors:"Donors",recips:"Recipients",waiting:"Waiting in queue",avail:"Available",busy:"Not available",back:"Back",services:"Services",tid:"Tracking ID",pin:"Last 4 digits of your phone",find:"Check",queue:"Queue position",total:"Total in queue",saved:"Saved. Your Tracking ID is",keep:"Keep it. You also need the last 4 digits of your phone to track.",title:"Mera Number Kaunsa Hai?",none:"Nothing here yet.",req:"Please fill all required fields correctly.",login:"Admin login (demo PIN)",out:"Logout",approve:"Verify",reject:"Reject",reason:"Rejection reason",update:"Update",match:"Find compatible blood donors",log:"Audit log",organ:"Organ donation is never matched by this app. Please contact the hospital desk; the hospital follows the law and its medical checks.",sent:"Urgent request saved. Matching consenting donors found:",simnote:"No SMS or email was actually sent: notifications need a service that is not set up in this demo.",type:"Type",status:"Status",docs:"Documents",emailnote:"Email verification needs an email service. It is not connected in this demo, so the status stays Email Verification Pending.",filesnote:"Only file names are kept in this demo. Real uploads need secure storage.",private:"Private details are hidden from the public."},
+ur:{home:"ہوم",hosp:"ہسپتال",urgent:"فوری خون کا الرٹ",donor:"ڈونر رجسٹر کریں",recip:"مریض کی درخواست",track:"درخواست دیکھیں",admin:"ایڈمن",lang:"English",size:"A+",demo:"ڈیمو ڈیٹا",unver:"ابھی تصدیق نہیں ہوئی",ver:"تصدیق شدہ",city:"شہر",all:"سب",cat:"قسم",hospital:"ہسپتال",name:"پورا نام",email:"ای میل",phone:"فون (خفیہ)",cnic:"شناختی کارڈ نمبر (خفیہ)",cnicimg:"شناختی کارڈ کی تصویر",blood:"بلڈ گروپ",city2:"شہر",doc:"ڈاکٹر کی سفارش (اگر ہو)",med:"طبی معلومات",consent:"میں پرائیویسی پالیسی اور شرائط سے متفق ہوں اور اپنا ڈیٹا منتخب ہسپتال کو دینے کی اجازت دیتا/دیتی ہوں۔",alerts:"مجھے فوری خون کے الرٹ ملنے کی اجازت ہے۔",submit:"جمع کریں",docname:"سفارش کرنے والے ڈاکٹر کا نام",hist:"طبی تاریخ",files:"لیب رپورٹس، نسخہ، طبی کاغذات (PDF, JPG, PNG)",pname:"مریض کا نام",loc:"ہسپتال کی جگہ",desc:"ایمرجنسی کی تفصیل",contact:"رابطہ (خفیہ)",donors:"ڈونرز",recips:"مریض",waiting:"قطار میں انتظار",avail:"دستیاب",busy:"دستیاب نہیں",back:"واپس",services:"سہولیات",tid:"ٹریکنگ آئی ڈی",pin:"فون کے آخری 4 ہندسے",find:"دیکھیں",queue:"قطار میں نمبر",total:"قطار میں کل",saved:"محفوظ ہو گیا۔ آپ کی ٹریکنگ آئی ڈی",keep:"اسے سنبھال کر رکھیں۔ ٹریک کرنے کے لیے فون کے آخری 4 ہندسے بھی چاہییں۔",title:"میرا نمبر کون سا ہے؟",none:"ابھی کچھ نہیں۔",req:"براہ کرم تمام ضروری خانے صحیح بھریں۔",login:"ایڈمن لاگ اِن (ڈیمو پن)",out:"لاگ آؤٹ",approve:"تصدیق",reject:"رد کریں",reason:"رد کرنے کی وجہ",update:"اپ ڈیٹ",match:"ملتے جلتے خون کے ڈونر ڈھونڈیں",log:"آڈٹ لاگ",organ:"یہ ایپ اعضا کا میچ نہیں کرتی۔ ہسپتال کے ڈیسک سے رابطہ کریں؛ ہسپتال قانون اور طبی جانچ کے مطابق چلتا ہے۔",sent:"فوری درخواست محفوظ ہو گئی۔ اجازت دینے والے ملتے ڈونر:",simnote:"اس ڈیمو میں کوئی SMS یا ای میل نہیں بھیجا گیا؛ اس کے لیے سروس چاہیے۔",type:"قسم",status:"حالت",docs:"کاغذات",emailnote:"ای میل تصدیق کے لیے ای میل سروس چاہیے جو اس ڈیمو میں نہیں، اس لیے حالت 'ای میل تصدیق باقی' رہتی ہے۔",filesnote:"ڈیمو میں صرف فائلوں کے نام محفوظ ہوتے ہیں۔ اصل اپ لوڈ کے لیے محفوظ اسٹوریج چاہیے۔",private:"نجی معلومات عوام سے چھپی ہیں۔"}};
+const ST=["Application Submitted","Email Verification Pending","Documents Under Review","Verified","Waiting in Queue","Donor Matched – Contact Hospital","Request Completed","Rejected"];
+const CATS=["Blood","Kidney","Heart","Brain"],BG=["A+","A-","B+","B-","AB+","AB-","O+","O-"];
+const CP={"A+":["A+","A-","O+","O-"],"A-":["A-","O-"],"B+":["B+","B-","O+","O-"],"B-":["B-","O-"],"AB+":BG,"AB-":["A-","B-","AB-","O-"],"O+":["O+","O-"],"O-":["O-"]};
+let lang="en",big=false,page="home",arg=null,tab="d",isAdmin=false,msg="";
+let D={n:105,log:[],u:[],h:[
+{id:"siut",n:"SIUT",c:"Karachi",loc:"Dow Medical Campus, Karachi",s:["Kidney","Blood"]},
+{id:"jpmc",n:"JPMC",c:"Karachi",loc:"Rafiqui Shaheed Road, Karachi",s:["Blood","Heart","Brain"]},
+{id:"akuh",n:"Aga Khan University Hospital",c:"Karachi",loc:"Stadium Road, Karachi",s:["Blood","Kidney","Heart","Brain"]},
+{id:"indus",n:"Indus Hospital",c:"Karachi",loc:"Korangi, Karachi",s:["Blood","Kidney","Heart"]}],
+d:[{id:"AZ-2026-101",n:"Demo Donor A",bg:"O-",cat:"Blood",h:"jpmc",c:"Karachi",st:"Registered",av:true,al:true,demo:1,ph:"0000",t:1},{id:"AZ-2026-102",n:"Demo Donor B",bg:"B+",cat:"Blood",h:"siut",c:"Karachi",st:"Registered",av:true,al:true,demo:1,ph:"0000",t:2}],
+r:[{id:"AZ-2026-103",n:"Demo Patient",bg:"B+",cat:"Blood",h:"siut",c:"Karachi",st:"Waiting in Queue",demo:1,ph:"0000",t:3},{id:"AZ-2026-104",n:"Demo Patient 2",bg:"O-",cat:"Blood",h:"jpmc",c:"Karachi",st:"Waiting in Queue",demo:1,ph:"0000",t:4}]};
+try{const s=JSON.parse(localStorage.getItem("az2"));if(s&&s.h)D=s}catch(e){}
+const save=()=>{try{localStorage.setItem("az2",JSON.stringify(D))}catch(e){}};
+const t=k=>L[lang][k]||L.en[k]||k;
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hn=id=>(D.h.find(h=>h.id==id)||{n:id}).n;
+const act=r=>r.st!="Request Completed"&&r.st!="Rejected";
+const peers=r=>D.r.filter(x=>x.h==r.h&&x.cat==r.cat&&act(x)).sort((a,b)=>a.t-b.t);
+const qpos=r=>peers(r).findIndex(x=>x.id==r.id)+1;
+const opts=(a,sel)=>a.map(v=>`<option ${v==sel?"selected":""}>${esc(v)}</option>`).join("");
+const hopts=()=>D.h.map(h=>`<option value="${h.id}">${esc(h.n)}</option>`).join("");
+const log=(a,w)=>{D.log.push({a,w,by:"ADM-DEMO",at:new Date().toISOString()});save()};
+function nav(){
+ const items=[["home","home"],["hosp","hosp"],["urgent","urgent"],["donor","donor"],["recip","recip"],["track","track"]];
+ $("#nav").innerHTML="<b>Asan Zindagi</b>"+items.map(i=>`<button class="${page==i[0]?"on":""} ${i[0]=="urgent"?"red":""}" onclick="go('${i[0]}')">${t(i[1])}</button>`).join("")+`<button onclick="lang=lang=='en'?'ur':'en';render()">${t("lang")}</button><button onclick="big=!big;render()" aria-label="Text size">${t("size")}</button>`}
+const $=s=>document.querySelector(s);
+function go(p,a){page=p;arg=a||null;msg="";render();window.scrollTo(0,0)}
+function render(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang=="ur"?"rtl":"ltr";document.documentElement.style.fontSize=big?"135%":"";
+ nav();$("#app").innerHTML=({home:vHome,hosp:vHome,hd:vHD,urgent:vUrgent,donor:()=>vForm("d"),recip:()=>vForm("r"),track:vTrack,admin:vAdmin})[page]();
+ const f=$("#f");if(f)f.onsubmit=submit;const u=$("#u");if(u)u.onsubmit=urgent;const k=$("#k");if(k)k.onsubmit=trackGo}
+function vHome(){
+ const fc=window.fc||"",fk=window.fk||"";
+ const list=D.h.filter(h=>(!fc||h.c==fc)&&(!fk||h.s.includes(fk)));
+ return `<h1>Asan Zindagi</h1><p style="color:var(--red);font-weight:700">Har Dharkan, Aik Umeed.</p>
+ <button class="red big" onclick="go('urgent')">🚨 ${t("urgent")}</button>
+ <div class="grid"><label>${t("city")}<select onchange="fc=this.value;render()"><option value="">${t("all")}</option>${opts([...new Set(D.h.map(h=>h.c))],fc)}</select></label>
+ <label>${t("cat")}<select onchange="fk=this.value;render()"><option value="">${t("all")}</option>${opts(CATS,fk)}</select></label></div>
+ <div class="grid">${list.map(h=>`<div class="card"><h2>${esc(h.n)}</h2><small>${esc(h.loc)}</small><p>${t("services")}: ${h.s.map(s=>`<span class="tag">${s}</span>`).join("")}</p><span class="tag warn">${t("demo")}</span><br><button onclick="go('hd','${h.id}')">${esc(h.n)} →</button></div>`).join("")||`<p>${t("none")}</p>`}</div>`}
+function vHD(){
+ const h=D.h.find(x=>x.id==arg);
+ const dl=D.d.filter(x=>x.h==arg&&x.st!="Rejected");
+ const rl=D.r.filter(x=>x.h==arg&&act(x));
+ return `<button onclick="go('home')">← ${t("back")}</button><h1>${esc(h.n)}</h1><p>${esc(h.loc)}</p><p class="note">${t("private")}</p>
+ <button class="${tab=="d"?"on":""}" onclick="tab='d';render()">${t("donors")} (${dl.length})</button> <button class="${tab=="r"?"on":""}" onclick="tab='r';render()">${t("recips")}</button>
+ ${tab=="d"?(dl.map(x=>`<div class="card"><b>${esc(x.n)}</b> <span class="tag">${x.bg}</span><span class="tag">${x.cat}</span><span class="tag ${x.av?"ok":"warn"}">${x.av?t("avail"):t("busy")}</span>${x.demo?`<span class="tag warn">${t("demo")}</span>`:""}</div>`).join("")||`<p>${t("none")}</p>`):
+ `<p>${t("waiting")}: <b>${rl.length}</b></p>`+(rl.map(x=>`<div class="card"><b>${esc(x.id)}</b> <span class="tag">${x.bg}</span><span class="tag">${x.cat}</span><br>#${qpos(x)} · ${x.at?x.at.slice(0,10):""} · ${esc(x.st)}${x.demo?` <span class="tag warn">${t("demo")}</span>`:""}</div>`).join("")||`<p>${t("none")}</p>`)}`}
+function fld(n,k,type,extra){return `<label>${t(k)}<input name="${n}" type="${type||"text"}" ${extra||"required"}></label>`}
+function vForm(kind){
+ const d=kind=="d";
+ return `<h1>${t(d?"donor":"recip")}</h1><p class="note">${t("organ")}</p>
+ <form id="f" class="card" data-k="${kind}" novalidate>${fld("n","name")}${fld("e","email","email")}${fld("p","phone","tel",'required minlength="10"')}${fld("cn","cnic","text",'required minlength="13"')}
+ <label>${t("cnicimg")}<input name="ci" type="file" accept="image/*" required></label>
+ <label>${t("blood")}<select name="bg">${opts(BG)}</select></label><label>${t("cat")}<select name="cat">${opts(CATS)}</select></label>
+ ${fld("c","city2")}<label>${t("hospital")}<select name="h">${hopts()}</select></label>
+ ${d?fld("dr","doc","text"," "):fld("dr","docname")}
+ <label>${t(d?"med":"hist")}<textarea name="m" rows="3" ${d?"":"required"}></textarea></label>
+ ${d?"":`<label>${t("files")}<input name="fl" type="file" multiple accept=".pdf,.jpg,.jpeg,.png" required></label>`}
+ <label><input type="checkbox" name="cs" required style="width:auto;min-height:0"> ${t("consent")}</label>
+ ${d?`<label><input type="checkbox" name="al" style="width:auto;min-height:0"> ${t("alerts")}</label>`:""}
+ <button class="red big" style="margin-top:1rem">${t("submit")}</button></form><div id="m" role="status" aria-live="polite">${msg}</div>`}
+function submit(e){
+ e.preventDefault();const f=e.target;if(!f.reportValidity()){$("#m").innerHTML=`<p class="note">${t("req")}</p>`;return}
+ const g=n=>f.elements[n]&&f.elements[n].value.trim(),k=f.dataset.k;
+ const id="AZ-2026-"+(++D.n),at=new Date().toISOString();
+ const o={id,n:g("n"),e:g("e"),ph:g("p").replace(/\D/g,"").slice(-4),cn:"hidden",bg:g("bg"),cat:g("cat"),c:g("c"),h:g("h"),dr:g("dr"),m:g("m"),st:k=="d"?"Registered":"Waiting in Queue",t:Date.now(),at,files:[...(f.elements.fl?f.elements.fl.files:[])].map(x=>x.name),cs:true};
+ if(k=="d"){o.av=true;o.al=f.elements.al.checked;D.d.push(o)}else D.r.push(o);
+ save();$("#m").innerHTML=`<div class="card"><p>✅ ${t("saved")} <b>${id}</b></p><p>${t("keep")}</p></div>`;f.reset()}
+function vUrgent(){
+ return `<h1>🚨 ${t("urgent")}</h1><p class="note">${t("simnote")}</p><form id="u" class="card" novalidate>${fld("n","pname")}
+ <label>${t("blood")}<select name="bg">${opts(BG)}</select></label><label>${t("hospital")}<select name="h">${hopts()}</select></label>${fld("c","city2")}${fld("l","loc")}${fld("p","contact")}
+ <label>${t("desc")}<textarea name="m" rows="3" required></textarea></label><button class="red big" style="margin-top:1rem">${t("submit")}</button></form><div id="m" role="status" aria-live="polite"></div>`}
+function urgent(e){
+ e.preventDefault();const f=e.target;if(!f.reportValidity())return;const g=n=>f.elements[n].value.trim();
+ const hits=D.d.filter(x=>x.st!="Rejected"&&x.av&&x.al&&x.cat=="Blood"&&x.c.toLowerCase()==g("c").toLowerCase()&&CP[g("bg")].includes(x.bg));
+ D.u.push({n:g("n"),bg:g("bg"),h:g("h"),c:g("c"),l:g("l"),m:g("m"),at:new Date().toISOString(),hits:hits.length});save();
+ $("#m").innerHTML=`<div class="card"><p>✅ ${t("sent")} <b>${hits.length}</b></p><p class="note">${t("simnote")}</p></div>`;f.reset()}
+function vTrack(){return `<h1>${t("title")}</h1><form id="k" class="card" novalidate>${fld("i","tid")}${fld("p","pin","text",'required maxlength="4"')}<button class="red big" style="margin-top:1rem">${t("find")}</button></form><div id="m" role="status" aria-live="polite"></div>`}
+function trackGo(e){
+ e.preventDefault();const f=e.target,id=f.elements.i.value.trim().toUpperCase(),p=f.elements.p.value.trim();
+ const r=D.r.find(x=>x.id==id&&x.ph==p),d=D.d.find(x=>x.id==id&&x.ph==p),x=r||d;
+ if(!x){$("#m").innerHTML=`<p class="note">${t("req")}</p>`;return}
+ const q=r&&act(r)?`<p>${t("queue")}: <b>${qpos(r)}</b> / ${t("total")}: <b>${peers(r).length}</b></p>`:"";
+ $("#m").innerHTML=`<div class="card"><p>${t("tid")}: <b>${x.id}</b></p><p>${t("type")}: ${r?t("recip"):t("donor")}</p>${q}<p>${t("status")}: <span class="tag ok">${esc(x.st)}</span>${x.why?`<br>${esc(x.why)}`:""}</p></div>`}
+function vAdmin(){
+ if(!isAdmin)return `<h1>${t("admin")}</h1><p class="note">Demo only: the PIN is 1234 and is visible in this page's code. A real app needs server-side login and protected storage.</p><form class="card" onsubmit="event.preventDefault();if(this.p.value=='1234'){isAdmin=true;render()}else this.p.value=''"><label>${t("login")}<input name="p" type="password" required></label><button class="red big" style="margin-top:1rem">OK</button></form>`;
+ const row=(x,k)=>`<tr><td>${x.id}<br><small>${esc(x.n)} ${x.demo?"(demo)":""}</small></td><td>${x.bg} · ${x.cat}<br>${esc(hn(x.h))}</td><td>${esc(x.st)}${x.files&&x.files.length?`<br><small>${t("docs")}: ${x.files.map(esc).join(", ")}</small>`:""}</td><td>
+ ${k=="r"?`<select id="s${x.id}">${opts(ST,x.st)}</select> <button onclick="setSt('${x.id}','r')">${t("update")}</button>`:`<button onclick="setSt('${x.id}','d','Verified')">${t("approve")}</button> <button onclick="av('${x.id}')">${x.av?t("avail"):t("busy")}</button>`}
+ <br><input id="w${x.id}" placeholder="${t("reason")}"> <button onclick="rej('${x.id}','${k}')">${t("reject")}</button>
+ ${k=="r"&&x.cat=="Blood"?`<br><button onclick="mt('${x.id}')">${t("match")}</button><div id="x${x.id}"></div>`:""}</td></tr>`;
+ return `<h1>${t("admin")} <button onclick="isAdmin=false;render()">${t("out")}</button></h1><h2>${t("recips")}</h2><div class="r"><table>${D.r.map(x=>row(x,"r")).join("")}</table></div><h2>${t("donors")}</h2><div class="r"><table>${D.d.map(x=>row(x,"d")).join("")}</table></div>
+ <h2>${t("urgent")} (${D.u.length})</h2>${D.u.map(u=>`<div class="card">${esc(u.n)} · ${u.bg} · ${esc(hn(u.h))} · ${esc(u.c)} · ${u.hits}</div>`).join("")}<h2>${t("log")}</h2><div class="r"><table>${D.log.slice(-20).reverse().map(l=>`<tr><td>${l.at.slice(0,19)}</td><td>${l.by}</td><td>${esc(l.a)} ${esc(l.w)}</td></tr>`).join("")}</table></div>`}
+const find=id=>D.r.find(x=>x.id==id)||D.d.find(x=>x.id==id);
+function setSt(id,k,s){const x=find(id);x.st=s||document.getElementById("s"+id).value;log("status "+x.st,id);render()}
+function av(id){const x=find(id);x.av=!x.av;log("availability "+x.av,id);render()}
+function rej(id){const x=find(id),w=document.getElementById("w"+id).value.trim();if(!w)return;x.st="Rejected";x.why=w;log("reject: "+w,id);render()}
+function mt(id){const r=find(id),h=D.d.filter(x=>x.st=="Verified"&&x.av&&x.cat=="Blood"&&CP[r.bg].includes(x.bg)&&x.c.toLowerCase()==r.c.toLowerCase());
+ document.getElementById("x"+id).innerHTML=h.map(x=>`<div>${esc(x.n)} (${x.bg}) <button onclick="mm('${id}','${x.id}')">✔</button></div>`).join("")||t("none")}
+function mm(r,d){const x=find(r);x.st="Donor Matched – Contact Hospital";x.donor=d;log("match "+d,r);render()}
+render();setTimeout(()=>{document.body.classList.remove("s");const s=$("#splash");s.style.opacity=0;setTimeout(()=>s.remove(),600)},2200);
+</script>
+</body>
+</html>
